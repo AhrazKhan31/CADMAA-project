@@ -1,0 +1,27 @@
+﻿# ── Google / AI ───────────────────────────────────────────────────────────────
+# FIX: Removed google-generativeai (old SDK, conflicts with google-adk internals)
+# google-adk pulls in google-genai, fastapi>=0.115.0, uvicorn>=0.34.0 automatically
+google-adk==0.3.0
+google-cloud-aiplatform==1.60.0
+google-cloud-storage==2.16.0
+
+# ── Data & Analysis ───────────────────────────────────────────────────────────
+pandas==2.2.2
+numpy==1.26.4
+yfinance==0.2.38
+scipy==1.13.0
+
+# FIX: Added pandas-ta — this is the library that provides df.ta.ema(), df.ta.rsi() etc.
+# The original Dockerfile installed 'ta==0.11.0' which is a completely different
+# package with a different API (ta.trend.EMAIndicator, not df.ta.ema()).
+# indicators.py uses 'import pandas_ta as ta' and df.ta.* extension methods → needs pandas-ta.
+pandas-ta==0.4.71b0  
+
+# ── API ───────────────────────────────────────────────────────────────────────
+# FIX: Do NOT pin fastapi or uvicorn here — google-adk==0.3.0 requires
+# fastapi>=0.115.0 and uvicorn>=0.34.0. Pinning older versions (0.111.0 / 0.29.0)
+# caused the dependency conflict seen in the build log.
+fastapi
+uvicorn[standard]
+python-dotenv==1.0.1
+requests==2.31.0
