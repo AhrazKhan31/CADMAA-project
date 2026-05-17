@@ -5,8 +5,8 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # ── Google Cloud ──────────────────────────────────────────────────────────────
-GCP_PROJECT      = os.getenv("GOOGLE_CLOUD_PROJECT", "second-project-490706")
-GCP_LOCATION     = os.getenv("GOOGLE_CLOUD_LOCATION", "us-central1")
+GCP_PROJECT      = os.getenv("GOOGLE_CLOUD_PROJECT", "your_project_name")
+GCP_LOCATION     = os.getenv("GOOGLE_CLOUD_LOCATION", "your_project_location")
 GCP_BUCKET       = os.getenv("GCP_BUCKET", f"{GCP_PROJECT}-financial-data")
 
 # ── Gemini / ADK ──────────────────────────────────────────────────────────────
@@ -39,10 +39,6 @@ BASE_DIR         = os.path.dirname(os.path.abspath(__file__))
 DATA_RAW         = os.path.join(BASE_DIR, "data", "raw")
 DATA_PROCESSED   = os.path.join(BASE_DIR, "data", "processed")
 DATA_RESULTS     = os.path.join(BASE_DIR, "data", "results")
-
-# ── API ───────────────────────────────────────────────────────────────────────
-API_HOST         = os.getenv("API_HOST", "0.0.0.0")
-API_PORT         = int(os.getenv("PORT", 8080))
 
 # ── Logging ───────────────────────────────────────────────────────────────────
 LOG_LEVEL        = os.getenv("LOG_LEVEL", "INFO")
