@@ -117,7 +117,7 @@ def _load_sub_agents():
 
 controller_agent = LlmAgent(
     name="confidence_aware_controller",
-    model="gemini-2.5-flash",
+    model="gemini-3.1-flash-lite",
     description=(
         "Master orchestrator. Collects outputs from market, RAG/sentiment, and risk agents, "
         "then synthesizes a final trading decision using confidence-aware adaptive weighting."

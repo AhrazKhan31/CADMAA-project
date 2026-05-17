@@ -150,7 +150,7 @@ Analyze the above. Return ONLY a JSON object (no markdown, no extra text) with:
 """
 
     try:
-        model    = genai.GenerativeModel("gemini-2.5-flash")
+        model    = genai.GenerativeModel("gemini-3.1-flash-lite")
         response = model.generate_content(prompt)
         raw      = response.text.strip()
 
@@ -202,7 +202,7 @@ def analyze_market(ticker: str, period: str = "3mo") -> dict:
 
 market_agent = LlmAgent(
     name="market_analysis_agent",
-    model="gemini-2.5-flash",
+    model="gemini-3.1-flash-lite",
     description="Analyzes technical indicators using quant rules + Gemini AI reasoning.",
     instruction="""You are a quantitative analyst. When asked about a stock:
     1. Call the analyze_market tool to get full technical + AI analysis.

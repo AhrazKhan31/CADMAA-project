@@ -54,7 +54,7 @@ Rules:
 """
 
     try:
-        model = genai.GenerativeModel("gemini-2.5-flash")
+        model = genai.GenerativeModel("gemini-3.1-flash-lite")
         response = model.generate_content(prompt)
         raw = response.text.strip()
         raw = re.sub(r"^```(?:json)?", "", raw).strip()
@@ -113,7 +113,7 @@ Example: ["Apple beats Q2 earnings estimates by 8%", "Analyst upgrades AAPL to B
 """
 
     try:
-        model = genai.GenerativeModel("gemini-2.5-flash")
+        model = genai.GenerativeModel("gemini-3.1-flash-lite")
         response = model.generate_content(fetch_prompt)
         raw = response.text.strip()
         raw = re.sub(r"^```(?:json)?", "", raw).strip()
@@ -180,7 +180,7 @@ Example: ["Apple beats Q2 earnings estimates by 8%", "Analyst upgrades AAPL to B
 
 rag_agent = LlmAgent(
     name="contextual_rag_agent",
-    model="gemini-2.5-flash",
+    model="gemini-3.1-flash-lite",
     description="Fetches recent financial news and scores market sentiment using Gemini.",
     instruction="""You are a financial research analyst.
     For any stock or market query:

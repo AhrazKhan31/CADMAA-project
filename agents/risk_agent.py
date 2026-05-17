@@ -29,7 +29,7 @@ def compute_risk_metrics(ticker: str) -> dict:
 
 risk_agent = LlmAgent(
     name="risk_assessment_agent",
-    model="gemini-2.5-flash",
+    model="gemini-3.1-flash-lite",
     description="Assesses portfolio risk using VaR, volatility, and downside metrics.",
     instruction="""You are a risk management specialist.
     Compute risk metrics and classify risk as HIGH/MEDIUM/LOW.
