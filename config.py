@@ -10,7 +10,7 @@ GCP_LOCATION     = os.getenv("GOOGLE_CLOUD_LOCATION", "us-central1")
 GCP_BUCKET       = os.getenv("GCP_BUCKET", f"{GCP_PROJECT}-financial-data")
 
 # ── Gemini / ADK ──────────────────────────────────────────────────────────────
-GEMINI_MODEL     = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+GEMINI_MODEL     = os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite")
 USE_VERTEX_AI    = os.getenv("GOOGLE_GENAI_USE_VERTEXAI", "TRUE").upper() == "TRUE"
 
 # ── Market Data ───────────────────────────────────────────────────────────────
